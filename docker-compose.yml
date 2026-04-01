@@ -13,7 +13,14 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./seeder.sql:/docker-entrypoint-initdb.d/02-seeder.sql:ro
 
-  lang:
+  csharp:
+    image: mcr.microsoft.com/dotnet/sdk:9.0
+    volumes:
+      - ./legacy.cs:/app/legacy.cs
+    working_dir: /app
+    command: >
+      sh -c "dotnet tool install -g dotnet-script --version 1.5.0 &&
+             /root/.dotnet/tools/dotnet-script legacy.cs"
 
 volumes:
   postgres_data:
